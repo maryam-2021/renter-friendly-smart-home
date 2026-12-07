@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { problems } from '../../data/content';
+---
+<BaseLayout title="Renter Problems, Solved Reversibly | The Reversible Home" description="No drilling allowed, landlord won't allow changes, small apartment, moving out soon, budget upgrades and deposit protection — renter problems solved without damage." path="/problems/" breadcrumbs={[{name:'Home',path:'/'},{name:'Renter Problems',path:'/problems/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › Renter Problems</p>
+  <h1>Renter problems, solved reversibly</h1>
+  <p>Every rental has a constraint: a lease clause, a strict landlord, a tiny floorplan, a short tenancy, a tight budget, or a deposit you cannot afford to lose. Each problem below maps to the upgrade categories and guides that solve it without altering the property.</p>
+  <div class="grid">
+    {problems.map(p => <article class="card"><h3><a href={`/problems/${p.slug}/`}>{p.name}</a></h3><p>{p.tagline}</p></article>)}
+  </div>
+  <p>New to all this? Start with the <a href="/guides/renter-rules-guide/">renter rules guide</a> to learn what you can change without asking anyone, then the <a href="/guides/budget-rental-smart-home-starter-kit/">five-device starter kit</a>.</p>
+</BaseLayout>

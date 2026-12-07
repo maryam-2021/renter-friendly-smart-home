@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { rules } from '../../data/hubs';
+---
+<BaseLayout title="Renter Rules — Permissions, Locks, Thermostats & Deposits | The Reversible Home" description="Renter rules hub: alteration vs possession, locks, thermostats, shared-area cameras, deposit evidence and asking landlord permission for smart home upgrades." path="/knowledge/renter-rules/" breadcrumbs={[{name:'Home',path:'/'},{name:'Knowledge',path:'/knowledge/'},{name:'Renter Rules',path:'/knowledge/renter-rules/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › <a href="/knowledge/">Knowledge</a> › Renter Rules</p>
+  <h1>Renter rules</h1>
+  <p>The rules layer of the reversible home: what counts as altering the property, what is simply your possessions, and how to handle the grey areas — locks, heating, cameras in shared space — so your smart home never becomes a deposit dispute. The long-form version is the <a href="/guides/renter-rules-guide/">renter rules guide</a>.</p>
+  {rules.map(r => <>
+    <h2>{r.name}</h2>
+    <p>{r.text}</p>
+    <p>{r.links.map(([href,label]) => <span class="pill"><a href={href}>{label}</a></span>)}</p>
+  </>)}
+  <aside class="related"><h2>Keep exploring</h2><ul>
+    <li><a href="/problems/landlord-wont-allow-changes/">Landlord Won’t Allow Changes</a></li>
+    <li><a href="/problems/deposit-safe-upgrades/">Deposit-Safe Upgrades</a></li>
+    <li><a href="/guides/deposit-safe-smart-home-checklist/">Deposit-safe checklist</a></li>
+  </ul></aside>
+</BaseLayout>

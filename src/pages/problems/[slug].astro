@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { problems, catBySlug, guideBySlug, amazonSearch } from '../../data/content';
+export function getStaticPaths(){ return problems.map(p=>({params:{slug:p.slug},props:{p}})); }
+const { p } = Astro.props;
+const cats = p.categories.map(catBySlug).filter(Boolean);
+const rel = p.guides.map(guideBySlug).filter(Boolean);
+const firstCat:any = cats[0];
+---
+<BaseLayout title={`${p.name} — Renter-Friendly Smart Home Solutions | The Reversible Home`} description={p.tagline} path={`/problems/${p.slug}/`} faqs={p.faqs} breadcrumbs={[{name:'Home',path:'/'},{name:'Renter Problems',path:'/problems/'},{name:p.name,path:`/problems/${p.slug}/`}]}>
+  <p class="crumbs"><a href="/">Home</a> › <a href="/problems/">Renter Problems</a> › {p.name}</p>
+  <h1>{p.name}</h1>
+  <p>{p.definition}</p>
+
+  <h2>What you need</h2>
+  <ul class="check">{p.needs.map(x => <li>{x}</li>)}</ul>
+
+  <h2>Upgrade categories that solve it</h2>
+  <div class="grid">
+    {cats.map((c:any) => <article class="card"><h3><a href={`/categories/${c.slug}/`}>{c.name}</a></h3><p>{c.tagline}</p><p><span class="pill">{c.method}</span></p></article>)}
+  </div>
+
+  <h2>Action checklist</h2>
+  <ul class="check">{p.checklist.map(x => <li>{x}</li>)}</ul>
+
+  {firstCat && <div class="aff">
+    <h3>Start with {firstCat.name.toLowerCase()}</h3>
+    <p>Compare current renter-friendly options, prices and availability on Amazon. Prices change, so always check before buying.</p>
+    <p><a class="btn" href={amazonSearch(firstCat.search)} rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+  </div>}
+
+  <h2>Frequently asked questions</h2>
+  {p.faqs.map(f => <div class="faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+
+  <aside class="related"><h2>Guides for this problem</h2><ul>
+    {rel.map((g:any) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}
+    <li><a href="/knowledge/renter-rules/">Renter rules hub</a></li>
+    <li><a href="/guides/deposit-safe-smart-home-checklist/">The deposit-safe smart home checklist</a></li>
+  </ul></aside>
+</BaseLayout>

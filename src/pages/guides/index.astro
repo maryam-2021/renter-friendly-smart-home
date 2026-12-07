@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guides } from '../../data/content';
+---
+<BaseLayout title="Renter Smart Home Guides & Comparisons | The Reversible Home" description="In-depth renter smart home guides: smart lighting, security without drilling, climate control, automation, comparisons, deposit-safe checklist and renter rules." path="/guides/" breadcrumbs={[{name:'Home',path:'/'},{name:'Guides',path:'/guides/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › Guides</p>
+  <h1>Guides &amp; comparisons</h1>
+  <p>Long-form, practical guides to the reversible home — how-to-choose advice, honest comparisons, the deposit-safe checklist and the renter rules that keep you on the right side of your lease. Every recommendation is zero-drilling and removable.</p>
+  <div class="grid">
+    {guides.map(g => <article class="card"><h3><a href={`/guides/${g.slug}/`}>{g.title}</a></h3><p>{g.description}</p></article>)}
+  </div>
+</BaseLayout>

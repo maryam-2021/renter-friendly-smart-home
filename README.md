@@ -1,46 +1,36 @@
-# The Reversible Home — Renter-Friendly Smart Home Upgrades
+# The Reversible Home
 
-A static website in the nano-niche of **renter-friendly smart home upgrades** — zero drilling, fully reversible, high-end aesthetic.
+Renter-friendly smart home upgrades — zero drilling, fully reversible, deposit-safe.
+Astro 5 static site, data-driven (categories / problems / guides / entity hubs),
+`@astrojs/sitemap`, same playbook as Zevly and PawShine.
 
-## Pages
-
-| Page | File |
-|------|------|
-| Home | `index.html` |
-| Blog hub | `blog/index.html` |
-| **7 Aesthetic Smart Lighting Upgrades** (featured post) | `blog/7-aesthetic-smart-lighting-upgrades.html` |
-| Ultimate Guide to Smart Lighting | `blog/ultimate-guide-renter-smart-lighting.html` |
-| Smart Security Without Drilling | `blog/renter-friendly-smart-security.html` |
-| Smart Climate Control | `blog/smart-climate-control.html` |
-| Smart Home Automation for Renters | `blog/smart-home-automation-renters.html` |
-| Shop My Rental | `shop-my-rental.html` |
-| About | `about.html` |
-| Contact | `contact.html` |
-| Privacy & Affiliate Disclaimer | `privacy.html` |
-
-## Tech
-
-Plain HTML + CSS, no build step. Fonts via Google Fonts (Playfair Display + Inter). Mobile-responsive with a single shared stylesheet (`assets/style.css`) and a tiny nav script (`assets/nav.js`).
-
-## Before going live — replace the placeholders
-
-- `[INSERT AFFILIATE LINK: ...]` — swap each for your real affiliate URL (the dashed pill buttons).
-- `hello@yourdomain.com` — your real contact email.
-- `[Date]` in `privacy.html` — the publish/update date.
-- Pinterest / Instagram links in the footer and contact page.
-- Hook up the contact form (`contact.html`) and the checklist signup (`index.html#checklist`) to your email/form provider (e.g. Formspree, Netlify Forms, ConvertKit).
-- Add real photography to the blog cards and posts for SEO + Pinterest.
-
-## Local preview
-
-Open `index.html` directly in a browser, or serve the folder:
-
+## Run / build
 ```bash
-python3 -m http.server 8000
+cd ~/workspace/renter-home
+npm install
+npm run dev      # local dev server
+npm run build    # static build to dist/ (40 pages + sitemap)
+npm run preview  # preview the build
 ```
 
-Then visit http://localhost:8000
+## ⚠️ Before launch — decisions needed from Maryam
+1. **Marketplace / affiliate tag:** currently Amazon.com (US) tag `19830ea8-20`,
+   PROVISIONAL — Maryam has not chosen the marketplace for this site. To switch,
+   change `affiliateTag` + the domain in `amazonSearch()` in `src/data/content.ts`.
+   Add the site to her Amazon Associates account either way.
+2. **Domain:** placeholder `https://renter-home.example.com` in `astro.config.mjs`,
+   `SITE.url` (`src/data/content.ts`) and `public/robots.txt`. Replace all three.
+3. **Exact-match product links:** affiliate slots are Amazon search links only.
+   Replace each with a direct link to the exact product pictured/named (Maryam's
+   rule) before promoting pages. No invented products/ASINs/prices/ratings.
+4. Add a privacy / affiliate-disclosure page (footer + guide-end disclosure already live).
+5. Not pushed to GitHub, not deployed — her existing repo
+   `maryam-2021/renter-friendly-smart-home` is untouched.
 
-## Deploy
-
-Works on any static host. For GitHub Pages: enable Pages on the `main` branch (root) in repo settings.
+## Structure
+- `src/data/content.ts` — SITE config, 8 categories, 6 problems, 16 guides
+- `src/data/hubs.ts` — entity hubs: Rooms, Methods, Renter Rules
+- `src/layouts/BaseLayout.astro` — design system (warm off-white / deep teal / amber),
+  schema (Organization, WebSite, Breadcrumb, FAQ, Article), footer disclosure
+- `src/pages/` — homepage, categories/, problems/, guides/, knowledge/, shop, about
+- `TOPICAL-MAP.md` — full topical map, flags, slot count, linking rules

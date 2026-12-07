@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories, problems, guides } from '../data/content';
+---
+<BaseLayout title="The Reversible Home — Renter-Friendly Smart Home Upgrades, Zero Drilling" description="Renter-friendly smart home upgrades with zero drilling: fully reversible, deposit-safe lighting, security, climate, plugs, sensors and more that move with you." path="/">
+  <section class="hero">
+    <p class="eyebrow" style="color:#f6c97e">Zero drilling · Fully reversible · Deposit-safe</p>
+    <h1>A smart home your landlord never needs to know about</h1>
+    <p>The Reversible Home is the guide to renter-friendly smart home upgrades: lighting, security, climate, plugs, sensors, curtains and cleaning tech that install without drilling, wiring or altering the property — and remove cleanly, leaving your deposit exactly where it belongs. Everything here is a possession, not an alteration, and it all packs up and moves to your next home.</p>
+    <p><a href="/guides/budget-rental-smart-home-starter-kit/">Start with the five-device starter kit</a> · <a href="/guides/deposit-safe-smart-home-checklist/">Read the deposit-safe checklist</a></p>
+  </section>
+
+  <h2>What “renter-friendly” actually means</h2>
+  <p>A renter-friendly upgrade passes three tests. It <strong>installs</strong> without drilling, wiring, plumbing or replacing the landlord’s fittings — plug-in, screw-in, freestanding, clamp, tension-fit or removable adhesive only. It <strong>removes</strong> cleanly, with no holes, marks or residue, and the original bulbs, peepholes and valve heads go back exactly as found. And it <strong>travels</strong>: standard fittings and portable devices that reconnect in your next home instead of being abandoned in this one. Every category, problem and guide on this site is judged against those three tests, plus the <a href="/knowledge/renter-rules/">renter rules</a> that govern locks, thermostats and shared areas.</p>
+
+  <h2>Browse by upgrade</h2>
+  <p>Eight categories, each with types, features that matter, installation and clean-removal steps, mistakes to avoid and FAQs.</p>
+  <div class="grid">
+    {categories.map(c => <article class="card"><h3><a href={`/categories/${c.slug}/`}>{c.name}</a></h3><p>{c.tagline}</p><p><span class="pill">{c.method}</span></p></article>)}
+  </div>
+
+  <h2>Start from your renter problem</h2>
+  <p>No drilling allowed? Landlord refuses everything? Moving soon or on a budget? Start where you actually are.</p>
+  <div class="grid">
+    {problems.map(p => <article class="card"><h3><a href={`/problems/${p.slug}/`}>{p.name}</a></h3><p>{p.tagline}</p></article>)}
+  </div>
+
+  <h2>Guides and comparisons</h2>
+  <div class="grid">
+    {guides.slice(0,6).map(g => <article class="card"><h3><a href={`/guides/${g.slug}/`}>{g.title}</a></h3><p>{g.description}</p></article>)}
+  </div>
+  <p><a href="/guides/">See all {guides.length} guides</a> · <a href="/knowledge/">Knowledge hub: rooms, methods &amp; renter rules</a> · <a href="/shop/">Shop the rental</a></p>
+</BaseLayout>

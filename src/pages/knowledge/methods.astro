@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { methods } from '../../data/hubs';
+---
+<BaseLayout title="Mounting Methods — How Reversible Upgrades Install & Remove | The Reversible Home" description="Reversible mounting methods explained: plug-in, screw-in, freestanding, removable adhesive, clamp, tension-fit and retrofit — installation, removal and deposit risk." path="/knowledge/methods/" breadcrumbs={[{name:'Home',path:'/'},{name:'Knowledge',path:'/knowledge/'},{name:'Mounting Methods',path:'/knowledge/methods/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › <a href="/knowledge/">Knowledge</a> › Mounting Methods</p>
+  <h1>Mounting methods: how reversible really works</h1>
+  <p>“Renter-friendly” is a mounting method, not a marketing label. Seven methods cover the entire reversible home, from zero-risk plug-in devices to removable adhesive that is safe only with the right technique. Judge every product by which method it uses — if it needs a screw into a wall, door or frame, it belongs in someone else’s house.</p>
+  {methods.map(m => <>
+    <h2>{m.name}</h2>
+    <p><span class="pill">Deposit risk: {m.risk}</span></p>
+    <p>{m.text}</p>
+    <p>{m.links.map(([href,label]) => <span class="pill"><a href={href}>{label}</a></span>)}</p>
+  </>)}
+  <aside class="related"><h2>Keep exploring</h2><ul>
+    <li><a href="/problems/no-drilling-allowed/">No Drilling Allowed — the full playbook</a></li>
+    <li><a href="/guides/deposit-safe-smart-home-checklist/">Deposit-safe checklist</a></li>
+    <li><a href="/knowledge/renter-rules/">Renter rules hub</a></li>
+  </ul></aside>
+</BaseLayout>

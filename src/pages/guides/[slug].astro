@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { guides, catBySlug, probBySlug, guideBySlug, amazonSearch } from '../../data/content';
+export function getStaticPaths(){ return guides.map(g=>({params:{slug:g.slug},props:{g}})); }
+const { g } = Astro.props;
+const cat = catBySlug(g.category);
+const prob = probBySlug(g.problem);
+const rel = [...new Set(g.related)].map(guideBySlug).filter(Boolean);
+---
+<BaseLayout title={`${g.title} | The Reversible Home`} description={g.description} path={`/guides/${g.slug}/`} faqs={g.faqs} article={true} breadcrumbs={[{name:'Home',path:'/'},{name:'Guides',path:'/guides/'},{name:g.title,path:`/guides/${g.slug}/`}]}>
+  <p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a> › {g.title}</p>
+  <h1>{g.title}</h1>
+  <p>{g.intro}</p>
+  {g.angle.map(a => <p>{a}</p>)}
+
+  {cat && <>
+    <h2>Understanding {cat.name.toLowerCase()} for renters</h2>
+    <p>{cat.definition}</p>
+    <p><strong>Best for:</strong> {cat.bestFor} Read the full <a href={`/categories/${cat.slug}/`}>{cat.name} category guide</a> for types, features, installation and removal in depth.</p>
+    <h2>Types to know</h2>
+    {cat.types.map(t => <><h3>{t.name}</h3><p>{t.text}</p></>)}
+    <h2>Features that matter most</h2>
+    {cat.features.map(f => <><h3>{f.name}</h3><p>{f.text}</p></>)}
+  </>}
+
+  {prob && <>
+    <h2>How this fits your situation</h2>
+    <p>{prob.definition}</p>
+    <p>See our full guide to <a href={`/problems/${prob.slug}/`}>{prob.name.toLowerCase()}</a> for the complete checklist.</p>
+  </>}
+
+  <h2>Step-by-step checklist</h2>
+  <ul class="check">{g.checklist.map(x => <li>{x}</li>)}</ul>
+
+  <div class="aff">
+    <h3>Compare current options</h3>
+    <p>See current renter-friendly options, prices and availability on Amazon. Prices change, so always check before buying — and choose the no-drill, removable option described in this guide.</p>
+    <p><a class="btn" href={amazonSearch(g.search)} rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+  </div>
+
+  {cat && <>
+    <h2>Installing without damage</h2>
+    <ul class="check">{cat.install.map(x => <li>{x}</li>)}</ul>
+    <h2>Removing cleanly</h2>
+    <ul class="check">{cat.removal.map(x => <li>{x}</li>)}</ul>
+    <h2>Mistakes to avoid</h2>
+    <ul class="check">{cat.mistakes.map(x => <li>{x}</li>)}</ul>
+  </>}
+
+  <h2>Frequently asked questions</h2>
+  {g.faqs.map(f => <div class="faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+  {cat && cat.faqs.map(f => <div class="faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+
+  <aside class="related"><h2>Related entities and guides</h2><ul>
+    {cat && <li><a href={`/categories/${cat.slug}/`}>{cat.name} — types, features, installation and removal</a></li>}
+    {prob && <li><a href={`/problems/${prob.slug}/`}>{prob.name}</a></li>}
+    {rel.map((r:any) => <li><a href={`/guides/${r.slug}/`}>{r.title}</a></li>)}
+    <li><a href="/knowledge/">Knowledge hub — rooms, methods and renter rules</a></li>
+  </ul></aside>
+  <p class="disclosure">As an Amazon Associate, The Reversible Home earns from qualifying purchases made through links in this guide, at no extra cost to you.</p>
+</BaseLayout>

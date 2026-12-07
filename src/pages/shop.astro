@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories, amazonSearch } from '../data/content';
+---
+<BaseLayout title="Shop My Rental — Renter-Friendly Smart Home Picks | The Reversible Home" description="Shop the rental: renter-friendly smart home essentials by category — lighting, security, plugs, sensors and more. Zero drilling, deposit-safe, portable." path="/shop/" breadcrumbs={[{name:'Home',path:'/'},{name:'Shop My Rental',path:'/shop/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › Shop My Rental</p>
+  <h1>Shop my rental</h1>
+  <p>Everything in the reversible home, organised the way you would actually buy it: start with the five-device foundation, then add category by category as real annoyances demand. Every pick is zero-drilling, removable and portable to your next rental. Read the category guide first — it explains the types, the features that matter and the mounting method that keeps your deposit safe — then compare current options and prices.</p>
+
+  <h2>The foundation (buy these first)</h2>
+  <p>Smart plugs and tunable bulbs deliver most of the smart-home effect for the least money and zero risk. The <a href="/guides/budget-rental-smart-home-starter-kit/">starter kit guide</a> sequences all five foundation devices.</p>
+  <div class="aff">
+    <h3>Smart plugs &amp; smart bulbs</h3>
+    <p>Compare current renter-friendly smart plugs and tunable smart bulbs, prices and availability on Amazon. Prices change, so always check before buying.</p>
+    <p><a class="btn" href={amazonSearch('smart plug energy monitoring')} rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a>
+    <a class="btn" href={amazonSearch('tunable white smart light bulbs')} rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+  </div>
+
+  <h2>Shop by category</h2>
+  <div class="grid">
+    {categories.map(c => <article class="card"><h3><a href={`/categories/${c.slug}/`}>{c.name}</a></h3><p>{c.tagline}</p><p><span class="pill">{c.method}</span></p></article>)}
+  </div>
+
+  <h2>How we choose</h2>
+  <p>We recommend by mounting method first — plug-in, screw-in, freestanding, clamp, tension-fit or removable adhesive — then by platform support, portability to your next home, and whether core features work without a subscription. We do not list prices here because they change; always check the current price on Amazon. And we never recommend anything that needs a drill, a wire or your landlord’s permission slip to remove.</p>
+  <p class="disclosure">As an Amazon Associate, The Reversible Home earns from qualifying purchases made through links on this page, at no extra cost to you.</p>
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categories } from '../../data/content';
+---
+<BaseLayout title="Renter-Friendly Smart Home Upgrade Categories | The Reversible Home" description="Eight renter-friendly smart home categories — lighting, security, climate, plugs, sensors, curtains, kitchen tech and Wi-Fi — all zero-drilling and deposit-safe." path="/categories/" breadcrumbs={[{name:'Home',path:'/'},{name:'Upgrade Categories',path:'/categories/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › Upgrade Categories</p>
+  <h1>Renter-friendly smart home upgrades</h1>
+  <p>Eight categories that cover the whole reversible home. Each one installs without drilling or altering the property, removes cleanly, and travels to your next rental. Start with <a href="/categories/smart-lighting/">smart lighting</a> and <a href="/categories/smart-plugs-power/">smart plugs</a> for the fastest transformation, or jump to the category your lease, budget or building is pushing you towards.</p>
+  <div class="grid">
+    {categories.map(c => <article class="card"><h3><a href={`/categories/${c.slug}/`}>{c.name}</a></h3><p>{c.tagline}</p><p><span class="pill">{c.method}</span></p></article>)}
+  </div>
+  <p>Not sure where to begin? The <a href="/guides/budget-rental-smart-home-starter-kit/">budget starter kit</a> sequences the first five devices, and the <a href="/knowledge/methods/">mounting methods hub</a> explains how each category stays deposit-safe.</p>
+</BaseLayout>

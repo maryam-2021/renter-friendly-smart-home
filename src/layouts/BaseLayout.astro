@@ -1,0 +1,72 @@
+---
+import { SITE } from '../data/content';
+interface Props { title: string; description: string; path: string; faqs?: {q:string;a:string}[]; article?: boolean; breadcrumbs?: {name:string;path:string}[]; }
+const { title, description, path, faqs, article, breadcrumbs } = Astro.props;
+const canonical = SITE.url + path;
+const schema: any[] = [
+  { '@context':'https://schema.org','@type':'Organization', name:'The Reversible Home', url:SITE.url, slogan:'Renter-friendly smart home upgrades — zero drilling, fully reversible, deposit-safe.' },
+  { '@context':'https://schema.org','@type':'WebSite', name:'The Reversible Home', url:SITE.url },
+];
+if (breadcrumbs?.length) schema.push({ '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement: breadcrumbs.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name,item:SITE.url+b.path})) });
+if (faqs?.length) schema.push({ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}})) });
+if (article) schema.push({ '@context':'https://schema.org','@type':'Article', headline:title, description, mainEntityOfPage:canonical, author:{'@type':'Organization',name:'The Reversible Home'}, publisher:{'@type':'Organization',name:'The Reversible Home'} });
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:url" content={canonical} />
+{schema.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+<style is:global>
+:root{--paper:#faf7f1;--mist:#eef3f1;--ink:#12302e;--teal:#0e3a3a;--teal-2:#155e57;--muted:#5c6b68;--amber:#d98a1f;--amber-dark:#b26e12;--card:#fff;--line:#dde4dd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.2;color:var(--teal)}
+h1{font-size:clamp(2rem,5vw,3.1rem);margin:.4em 0}h2{font-size:1.6rem;margin:1.6em 0 .5em}h3{font-size:1.15rem;margin:1.2em 0 .3em}
+a{color:var(--teal-2)}a:hover{color:var(--amber-dark)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{background:var(--teal);color:var(--paper)}header.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{font-family:Georgia,serif;font-size:1.45rem;font-weight:bold;color:var(--paper);text-decoration:none}.logo span{color:#f0b35c}
+nav.main{display:flex;flex-wrap:wrap;gap:16px}nav.main a{color:#d7e6e1;text-decoration:none;font-weight:600}nav.main a:hover{color:#fff;text-decoration:underline}
+.hero{background:linear-gradient(135deg,#0e3a3a,#155e57 60%,#1d7a6b);color:#fff;border-radius:18px;padding:44px 34px;margin:28px 0;border-bottom:6px solid var(--amber)}
+.hero h1{color:#fff}.hero p{max-width:700px;font-size:1.1rem}.hero a{color:#f6c97e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:14px;padding:20px}
+.card h3{margin-top:0}.card a{text-decoration:none}.card a:hover{text-decoration:underline}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--amber-dark)}
+.crumbs{font-size:.9rem;color:var(--muted);margin-top:18px}.crumbs a{color:var(--muted)}
+.aff{background:var(--mist);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:14px;padding:20px;margin:26px 0}
+.aff a.btn{display:inline-block;background:var(--amber);color:#241703;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+.aff a.btn:hover{background:#f0b35c;color:#241703}
+.related{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:28px 0}
+.related ul{margin:.4em 0;padding-left:1.2em}
+footer.site{background:var(--teal);color:#c9dcd6;margin-top:56px}footer.site .wrap{padding-top:30px;padding-bottom:30px}
+footer.site a{color:#eef3f1}
+.disclosure{font-size:.92rem;border-top:1px solid #2b5751;padding-top:14px;margin-top:16px}
+p.disclosure{border-top:1px solid var(--line);color:var(--muted)}
+ul.check{padding-left:1.2em}ul.check li{margin:.35em 0}
+.faq{border-top:1px solid var(--line);padding:10px 0}
+main{padding-bottom:10px}
+.pill{display:inline-block;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:600;margin:2px 4px 2px 0}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">The Reversible <span>Home</span></a>
+<nav class="main">
+<a href="/categories/">Upgrades</a><a href="/problems/">Renter Problems</a><a href="/guides/">Guides</a><a href="/knowledge/">Knowledge</a><a href="/shop/">Shop</a><a href="/about/">About</a>
+</nav></div></header>
+<main class="wrap"><slot /></main>
+<footer class="site"><div class="wrap">
+<p><strong>The Reversible Home</strong> — renter-friendly smart home upgrades with zero drilling: everything installs without damage, removes cleanly, and protects your deposit.</p>
+<p><a href="/categories/">Upgrade categories</a> · <a href="/problems/">Renter problems</a> · <a href="/guides/">Guides &amp; comparisons</a> · <a href="/knowledge/">Knowledge hub</a> · <a href="/shop/">Shop the rental</a> · <a href="/about/">About</a></p>
+<p class="disclosure">As an Amazon Associate, The Reversible Home earns from qualifying purchases. Prices and availability change — always check the current price on Amazon before buying.</p>
+</div></footer>
+</body>
+</html>

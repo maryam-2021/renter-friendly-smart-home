@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { rooms } from '../../data/hubs';
+---
+<BaseLayout title="Rooms — Renter Smart Home by Room | The Reversible Home" description="Room-by-room renter smart home entities: hallway, living room, bedroom, kitchen, bathroom and office corner upgrades that are reversible and deposit-safe." path="/knowledge/rooms/" breadcrumbs={[{name:'Home',path:'/'},{name:'Knowledge',path:'/knowledge/'},{name:'Rooms',path:'/knowledge/rooms/'}]}>
+  <p class="crumbs"><a href="/">Home</a> › <a href="/knowledge/">Knowledge</a> › Rooms</p>
+  <h1>Rooms of the reversible home</h1>
+  <p>Renters live in rooms, not product categories. Each room below names the reversible upgrades that earn their place there, linked to the categories and guides that cover them in depth. Finish one room properly before sprinkling gadgets everywhere — the <a href="/guides/renter-smart-home-by-room/">room-by-room guide</a> gives the full sequence.</p>
+  {rooms.map(r => <>
+    <h2>{r.name}</h2>
+    <p>{r.text}</p>
+    <p>{r.links.map(([href,label]) => <span class="pill"><a href={href}>{label}</a></span>)}</p>
+  </>)}
+  <aside class="related"><h2>Keep exploring</h2><ul>
+    <li><a href="/knowledge/methods/">Mounting methods — how every upgrade stays reversible</a></li>
+    <li><a href="/knowledge/renter-rules/">Renter rules — what needs permission</a></li>
+    <li><a href="/categories/">All upgrade categories</a></li>
+  </ul></aside>
+</BaseLayout>

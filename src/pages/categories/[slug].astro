@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categories, probBySlug, guideBySlug, amazonSearch } from '../../data/content';
+export function getStaticPaths(){ return categories.map(c=>({params:{slug:c.slug},props:{c}})); }
+const { c } = Astro.props;
+const probs = c.problems.map(probBySlug).filter(Boolean);
+const rel = c.guides.map(guideBySlug).filter(Boolean);
+---
+<BaseLayout title={`${c.name} for Renters — Zero Drilling, Deposit-Safe | The Reversible Home`} description={c.tagline} path={`/categories/${c.slug}/`} faqs={c.faqs} breadcrumbs={[{name:'Home',path:'/'},{name:'Upgrade Categories',path:'/categories/'},{name:c.name,path:`/categories/${c.slug}/`}]}>
+  <p class="crumbs"><a href="/">Home</a> › <a href="/categories/">Upgrade Categories</a> › {c.name}</p>
+  <p class="eyebrow">{c.method} · Zero drilling</p>
+  <h1>{c.name} for renters</h1>
+  <p>{c.definition}</p>
+  <p><strong>Best for:</strong> {c.bestFor}</p>
+
+  <h2>Types of renter-friendly {c.name.toLowerCase()}</h2>
+  {c.types.map(t => <><h3>{t.name}</h3><p>{t.text}</p></>)}
+
+  <h2>Features that matter most</h2>
+  {c.features.map(f => <><h3>{f.name}</h3><p>{f.text}</p></>)}
+
+  <h2>Installing without damage</h2>
+  <ul class="check">{c.install.map(x => <li>{x}</li>)}</ul>
+
+  <div class="aff">
+    <h3>Compare current {c.name.toLowerCase()} options</h3>
+    <p>See current renter-friendly options, prices and availability on Amazon. Prices change, so always check before buying — and choose the no-drill mount described above.</p>
+    <p><a class="btn" href={amazonSearch(c.search)} rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a></p>
+  </div>
+
+  <h2>Removing cleanly at move-out</h2>
+  <ul class="check">{c.removal.map(x => <li>{x}</li>)}</ul>
+
+  <h2>Mistakes that cost deposits</h2>
+  <ul class="check">{c.mistakes.map(x => <li>{x}</li>)}</ul>
+
+  <h2>Frequently asked questions</h2>
+  {c.faqs.map(f => <div class="faq"><h3>{f.q}</h3><p>{f.a}</p></div>)}
+
+  <aside class="related"><h2>Related problems and guides</h2><ul>
+    {probs.map((p:any) => <li><a href={`/problems/${p.slug}/`}>{p.name}</a> — {p.tagline}</li>)}
+    {rel.map((g:any) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}
+    <li><a href="/knowledge/methods/">Mounting methods hub — how reversible installs work</a></li>
+    <li><a href="/guides/deposit-safe-smart-home-checklist/">The deposit-safe smart home checklist</a></li>
+  </ul></aside>
+</BaseLayout>
