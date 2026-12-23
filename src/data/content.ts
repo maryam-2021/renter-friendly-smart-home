@@ -1,6 +1,6 @@
 // The Reversible Home — data layer (Koray-style topical map: categories, problems, guides, entity hubs)
 // FLAGS:
-// - Domain is a PLACEHOLDER (https://renter-home.example.com) — no domain chosen yet.
+// - Domain is a PLACEHOLDER (https://reversiblehome.com) — no domain chosen yet.
 // - Affiliate tag is PROVISIONAL: Amazon.com (US) tag 19830ea8-20. Maryam has not yet
 //   chosen the marketplace for this site; swap tag + amazonSearch domain if she picks UK.
 // - Affiliate slots are SEARCH links only. Per Maryam's exact-match rule, replace each
@@ -8,7 +8,7 @@
 //   No invented products, ASINs, prices, ratings or reviews anywhere in this data.
 export const SITE = {
   name: 'The Reversible Home',
-  url: 'https://renter-home.example.com',
+  url: 'https://reversiblehome.com',
   tagline: 'Renter-friendly smart home upgrades — zero drilling, fully reversible, deposit-safe',
   affiliateTag: '19830ea8-20', // PROVISIONAL US tag — marketplace not yet chosen by Maryam
 };
